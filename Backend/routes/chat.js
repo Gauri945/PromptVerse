@@ -8,8 +8,8 @@ const router = express.Router();
 router.post("/test", async(req, res) => {
     try {
         const thread = new Thread({
-            threadId: "abc",
-            title: "Testing New Thread2"
+            threadId: "123",
+            title: "Testing New Thread3"
         });
 
         const response = await thread.save();
@@ -19,6 +19,11 @@ router.post("/test", async(req, res) => {
         res.status(500).json({error: "Failed to save in DB"});
     }
 });
+
+
+
+
+
 
 //Get all threads
 router.get("/thread", async(req, res) => {

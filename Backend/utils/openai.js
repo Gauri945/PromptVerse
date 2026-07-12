@@ -1,5 +1,7 @@
 import "dotenv/config";
 
+
+//Core login is inside here 
 const getOpenAIAPIResponse = async(message) => {
     const options = {
         method: "POST",
