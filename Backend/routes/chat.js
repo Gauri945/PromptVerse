@@ -37,6 +37,8 @@ router.get("/thread", async(req, res) => {
     }
 });
 
+
+//specific Message for each thread
 router.get("/thread/:threadId", async(req, res) => {
     const {threadId} = req.params;
 
@@ -54,6 +56,9 @@ router.get("/thread/:threadId", async(req, res) => {
     }
 });
 
+
+
+//Delete the specific thread
 router.delete("/thread/:threadId", async (req, res) => {
     const {threadId} = req.params;
 
@@ -71,6 +76,9 @@ router.delete("/thread/:threadId", async (req, res) => {
         res.status(500).json({error: "Failed to delete thread"});
     }
 });
+
+
+
 
 router.post("/chat", async(req, res) => {
     const {threadId, message} = req.body;
