@@ -1,5 +1,8 @@
 {
   "type": "module",
+  "scripts": {
+    "dev": "nodemon server.js"
+  },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^16.6.1",
@@ -7,5 +10,6 @@
     "mongoose": "^8.24.1",
     "nodemon": "^3.1.14",
     "openai": "^5.5.1"
+  
   }
 }

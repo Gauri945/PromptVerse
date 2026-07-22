@@ -25,14 +25,29 @@ function ChatWindow() {
             })
         };
 
+        // try {
+        //     const response = await fetch("http://localhost:8080/api/chat", options);
+        //     const res = await response.json();
+        //     console.log(res);
+        //     setReply(res.reply);
+        // } catch(err) {
+        //     console.log(err);
+        // }
         try {
-            const response = await fetch("http://localhost:8080/api/chat", options);
-            const res = await response.json();
-            console.log(res);
-            setReply(res.reply);
-        } catch(err) {
-            console.log(err);
-        }
+    const response = await fetch("http://localhost:8080/api/chat", options);
+    const res = await response.json();
+
+    if (!response.ok) {
+        console.error("Backend Error:", res);
+        return;
+    }
+
+    console.log(res);
+    setReply(res.reply);
+
+} catch (err) {
+    console.error("Fetch Error:", err);
+}
         setLoading(false);
     }
 

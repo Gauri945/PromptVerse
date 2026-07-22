@@ -6,17 +6,29 @@ import {v1 as uuidv1} from "uuid";
 function Sidebar() {
     const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats} = useContext(MyContext);
 
-    const getAllThreads = async () => {
-        try {
-            const response = await fetch("http://localhost:8080/api/thread");
-            const res = await response.json();
-            const filteredData = res.map(thread => ({threadId: thread.threadId, title: thread.title}));
-            //console.log(filteredData);
+   const getAllThreads = async () => {
+    try {
+        const response = await fetch("http://localhost:8080/api/thread");
+        const res = await response.json();
+
+        console.log("Threads response:", res);
+
+        if(Array.isArray(res)){
+            const filteredData = res.map(thread => ({
+                threadId: thread.threadId,
+                title: thread.title
+            }));
+
             setAllThreads(filteredData);
-        } catch(err) {
-            console.log(err);
+        } else {
+            console.log("Backend error:", res.error);
+            setAllThreads([]);
         }
-    };
+
+    } catch(err) {
+        console.log(err);
+    }
+};
 
     useEffect(() => {
         getAllThreads();

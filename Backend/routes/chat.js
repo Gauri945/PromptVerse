@@ -109,9 +109,11 @@ router.post("/chat", async(req, res) => {
         await thread.save();
         res.json({reply: assistantReply});
     } catch(err) {
-        console.log(err);
-        res.status(500).json({error: "something went wrong"});
-    }
+    console.log("CHAT ERROR:", err);
+    res.status(500).json({
+        error: err.message
+    });
+}
 });
 
 
